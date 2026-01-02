@@ -1,0 +1,13 @@
+{
+  "name": "palette-project",
+  "version": "1.0.0",
+  "description": "A simple static web project",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"No linting configured\"",
+    "format": "echo \"No formatting configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
