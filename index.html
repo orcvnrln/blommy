@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coming Soon - Project Palette</title>
+    <style>
+      :root {
+        --bg-color: #f9fafb;
+        --text-color: #111827;
+        --subtext-color: #4b5563;
+        --accent-color: #2563eb;
+        --badge-bg: #dbeafe;
+        --badge-text: #1e40af;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #111827;
+          --text-color: #f9fafb;
+          --subtext-color: #9ca3af;
+          --badge-bg: #1e3a8a;
+          --badge-text: #bfdbfe;
+        }
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        line-height: 1.5;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      main {
+        text-align: center;
+        padding: 2rem;
+        max-width: 600px;
+      }
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 800;
+      }
+      p {
+        font-size: 1.25rem;
+        color: var(--subtext-color);
+        margin-bottom: 2rem;
+      }
+      .status-badge {
+        display: inline-block;
+        background-color: var(--badge-bg);
+        color: var(--badge-text);
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-bottom: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="status-badge" role="status">Under Construction</div>
+      <h1>Something amazing is in the works</h1>
+      <p>We're currently building a new experience. Please check back soon.</p>
+    </main>
+  </body>
+</html>
