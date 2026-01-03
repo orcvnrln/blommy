@@ -1,0 +1,15 @@
+{
+  "name": "project-palette",
+  "version": "1.0.0",
+  "description": "A UX-focused static web project",
+  "scripts": {
+    "test": "vitest",
+    "lint": "prettier --check \"**/*.{html,js,md}\"",
+    "format": "prettier --write \"**/*.{html,js,md}\""
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "prettier": "^3.2.5",
+    "vitest": "^1.3.1"
+  }
+}
