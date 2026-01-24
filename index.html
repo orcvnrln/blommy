@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Palette</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        color: #111827;
+      }
+      .card {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+      }
+      h1 {
+        color: #111827;
+        margin-bottom: 0.5rem;
+      }
+      p {
+        color: #6b7280;
+        margin-bottom: 1.5rem;
+      }
+      .input-group {
+        display: flex;
+        gap: 0.5rem;
+      }
+      input {
+        flex: 1;
+        padding: 0.5rem;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        font-size: 1rem;
+      }
+      button {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      button:hover {
+        background-color: #2563eb;
+      }
+      button:disabled {
+        background-color: #9ca3af;
+        cursor: not-allowed;
+      }
+      /* focus-visible for accessibility */
+      input:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      .success-message {
+        margin-top: 1rem;
+        color: #059669;
+        font-weight: 500;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .success-message[aria-hidden="false"] {
+        display: flex;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .spinner {
+        animation: spin 1s linear infinite;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ffffff;
+        border-top-color: transparent;
+        border-radius: 50%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Coming Soon</h1>
+      <p>We're building something amazing. Get notified when we launch.</p>
+
+      <form class="input-group" id="notify-form">
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          aria-label="Email address"
+          required
+        />
+        <button type="submit" aria-label="Subscribe">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            style="width: 20px; height: 20px"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"
+            />
+          </svg>
+        </button>
+      </form>
+      <div
+        class="success-message"
+        id="success-message"
+        aria-hidden="true"
+        role="status"
+        tabindex="-1"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          style="width: 20px; height: 20px"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <span>You're on the list!</span>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("notify-form");
+      const successMessage = document.getElementById("success-message");
+      const emailInput = document.getElementById("email");
+      const submitButton = form.querySelector("button");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Simulate API call
+        submitButton.disabled = true;
+
+        // Save original content if we wanted to restore it, but for now just replacing
+        submitButton.setAttribute("aria-label", "Submitting...");
+        submitButton.innerHTML =
+          '<span class="spinner" aria-hidden="true"></span>';
+
+        setTimeout(() => {
+          form.style.display = "none";
+          successMessage.setAttribute("aria-hidden", "false");
+          // Focus the success message or a relevant part of it for screen readers
+          successMessage.focus();
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>
